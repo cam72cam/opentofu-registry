@@ -93,4 +93,4 @@ jobs:
           BODY: ${{ github.event.issue.body }}
         working-directory: ./src
         run: |
-          ../.github/scripts/submit-provider-key.sh
+          go run ./cmd/add-gpg-key -repo-name "${REPO_NAME}" -repo-owner "${REPO_OWNER}" -issue-user "${GH_USER}" -issue-body "${BODY}" -issue-number ${NUMBER} -issue-title "${TITLE}" -run-url "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
